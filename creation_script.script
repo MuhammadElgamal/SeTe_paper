@@ -1,0 +1,31 @@
+clear all
+load definitionfile definition_loc
+//load spectrumfile  old AM1_5D 1 sun.spe
+
+// prepare for a CV calculation only
+clear actions 
+
+action light
+action initialwp.spectrumfile C:\Program Files (x86)\Scaps3311\spectrum\AM1.5G ed2 1 sun.spe
+
+action iv.doiv
+action iv.startV 0
+action iv.stopV 1.2
+//action iv.stopafterVoc
+action iv.increment 0.001
+
+
+
+calculate singleshot 
+get iv xy
+
+
+
+
+// Saving results
+
+save scriptvariables.xyzuvw results_loc
+
+//------------------------------------------
+// Killing SCAPS program
+runsystem taskkill /im scaps3311.exe
